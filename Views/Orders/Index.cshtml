@@ -1,0 +1,37 @@
+@model IEnumerable<OnlineStoreMVC.Domain.Model.Order>
+
+@{
+    ViewData["Title"] = "Замовлення";
+}
+
+<h1>Замовлення</h1>
+
+<p>
+    <a asp-action="Create" class="store-btn">Додати замовлення</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Orderdate)</th>
+            <th>@Html.DisplayNameFor(model => model.Totalamount)</th>
+            <th>@Html.DisplayNameFor(model => model.User)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Orderdate)</td>
+            <td>@Html.DisplayFor(modelItem => item.Totalamount)</td>
+            <td>@(item.User?.Fullname ?? "-")</td>
+            <td class="action-links">
+                <a asp-action="Edit" asp-route-id="@item.Id">Редагувати</a>
+                <a asp-action="Details" asp-route-id="@item.Id">Деталі</a>
+                <a asp-action="Delete" asp-route-id="@item.Id">Видалити</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

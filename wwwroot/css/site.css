@@ -1,0 +1,218 @@
+html {
+  font-size: 14px;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f4f7fb 0%, #eef2f7 100%);
+  color: #1f2937;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.store-navbar {
+  background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 100%);
+}
+
+.navbar-brand {
+  font-size: 1.4rem;
+  letter-spacing: 0.4px;
+}
+
+.store-main {
+  min-height: calc(100vh - 140px);
+}
+
+.store-hero {
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  border-bottom: 1px solid #cbd5e1;
+  padding: 2.5rem 0 2rem 0;
+}
+
+.store-hero-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.store-hero-text {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  color: #334155;
+}
+
+.store-content {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.store-footer {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+h1 {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 1.5rem;
+}
+
+table {
+  background-color: #ffffff;
+}
+
+thead th {
+  background-color: #eff6ff;
+  color: #0f172a;
+}
+
+.btn-primary,
+input[type="submit"].btn-primary {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+.btn-primary:hover,
+input[type="submit"].btn-primary:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+a {
+  color: #1d4ed8;
+}
+
+a:hover {
+  color: #1e3a8a;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+.store-btn {
+  display: inline-block;
+  padding: 0.65rem 1.2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.store-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+}
+
+.store-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: #1d4ed8;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.store-link:hover {
+  color: #1e3a8a;
+  text-decoration: underline;
+}
+.store-brand {
+  color: #ffffff !important;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.store-nav-list {
+  gap: 0.35rem;
+}
+
+.store-nav-link {
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-weight: 600;
+  padding: 0.6rem 1rem !important;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.store-nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.store-toggler {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.store-btn {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.store-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+}
+
+.store-btn-secondary {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: 12px;
+  background: #e2e8f0;
+  color: #0f172a !important;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.store-btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.store-link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: #1d4ed8;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.store-link:hover {
+  color: #1e3a8a;
+  text-decoration: underline;
+}
+
+.action-links a {
+  margin-right: 0.45rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.action-links a:hover {
+  text-decoration: underline;
+}

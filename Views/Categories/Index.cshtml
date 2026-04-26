@@ -1,0 +1,134 @@
+@model IEnumerable<OnlineStoreMVC.Domain.Model.Category>
+
+@{
+    ViewData["Title"] = "Категорії";
+}
+
+<h1>Категорії</h1>
+
+<p>
+    <a asp-action="Create" class="store-btn">Додати категорію</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            <td class="action-links">
+                <a asp-action="Edit" asp-route-id="@item.Id">Редагувати</a>
+                <a asp-action="Details" asp-route-id="@item.Id">Деталі</a>
+                <a asp-action="Delete" asp-route-id="@item.Id">Видалити</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<hr class="my-5" />
+
+<h2>Діаграми</h2>
+
+<div class="mb-5">
+    <div id="productsByCategoryChart" style="width: 100%; height: 450px;"></div>
+</div>
+
+<div class="mb-5">
+    <div id="productPricesChart" style="width: 100%; height: 450px;"></div>
+</div>
+
+<div id="chartsError" class="text-danger fw-bold"></div>
+
+@section Scripts
+{
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        google.charts.load('current', { packages: ['corechart'] });
+        google.charts.setOnLoadCallback(drawCharts);
+
+        async function drawCharts() {
+            document.getElementById('chartsError').innerText = '';
+
+            await drawProductsByCategoryChart();
+            await drawProductPricesChart();
+        }
+
+        async function drawProductsByCategoryChart() {
+            try {
+                const response = await fetch('/api/charts/productsByCategory');
+                const items = await response.json();
+
+                if (!items || items.length === 0) {
+                    document.getElementById('productsByCategoryChart').innerHTML =
+                        '<p class="text-danger">Немає даних для діаграми категорій.</p>';
+                    return;
+                }
+
+                const dataTable = new google.visualization.DataTable();
+                dataTable.addColumn('string', 'Категорія');
+                dataTable.addColumn('number', 'Кількість товарів');
+
+                items.forEach(item => {
+                    dataTable.addRow([item.categoryName, item.productCount]);
+                });
+
+                const options = {
+                    title: 'Кількість товарів за категоріями',
+                    pieHole: 0.3
+                };
+
+                const chart = new google.visualization.PieChart(
+                    document.getElementById('productsByCategoryChart')
+                );
+
+                chart.draw(dataTable, options);
+            } catch (error) {
+                document.getElementById('productsByCategoryChart').innerHTML =
+                    '<p class="text-danger">Не вдалося побудувати діаграму категорій.</p>';
+            }
+        }
+
+        async function drawProductPricesChart() {
+            try {
+                const response = await fetch('/api/charts/productPrices');
+                const items = await response.json();
+
+                if (!items || items.length === 0) {
+                    document.getElementById('productPricesChart').innerHTML =
+                        '<p class="text-danger">Немає даних для діаграми цін.</p>';
+                    return;
+                }
+
+                const dataTable = new google.visualization.DataTable();
+                dataTable.addColumn('string', 'Товар');
+                dataTable.addColumn('number', 'Ціна');
+
+                items.forEach(item => {
+                    dataTable.addRow([item.productName, parseFloat(item.price)]);
+                });
+
+                const options = {
+                    title: 'Ціни товарів',
+                    legend: { position: 'none' },
+                    colors: ['#1d4ed8']
+                };
+
+                const chart = new google.visualization.ColumnChart(
+                    document.getElementById('productPricesChart')
+                );
+
+                chart.draw(dataTable, options);
+            } catch (error) {
+                document.getElementById('productPricesChart').innerHTML =
+                    '<p class="text-danger">Не вдалося побудувати діаграму цін.</p>';
+            }
+        }
+    </script>
+}

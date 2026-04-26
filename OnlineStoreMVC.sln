@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineStoreMVC.Domain", "OnlineStoreMVC.Domain\OnlineStoreMVC.Domain.csproj", "{3549C539-CEC0-4E88-A338-13BB0E239730}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineStoreMVC.Infrastructure", "OnlineStoreMVC.Infrastructure\OnlineStoreMVC.Infrastructure.csproj", "{4138956C-0242-4A90-80F7-D2C8EAE901E0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3549C539-CEC0-4E88-A338-13BB0E239730}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3549C539-CEC0-4E88-A338-13BB0E239730}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3549C539-CEC0-4E88-A338-13BB0E239730}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3549C539-CEC0-4E88-A338-13BB0E239730}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4138956C-0242-4A90-80F7-D2C8EAE901E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4138956C-0242-4A90-80F7-D2C8EAE901E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4138956C-0242-4A90-80F7-D2C8EAE901E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4138956C-0242-4A90-80F7-D2C8EAE901E0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
